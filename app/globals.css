@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --gold: #B99A65;
+  --espresso: #211B18;
+  --ivory: #F8F5EF;
+  --beige: #E8DFD2;
+  --white: #FFFFFF;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--ivory);
+    color: var(--espresso);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 400;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    line-height: 1.15;
+    font-weight: 400;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Fallback background used when an image fails to load */
+  .img-fallback {
+    background-color: var(--beige);
+    background-image: radial-gradient(
+      circle at 50% 50%,
+      rgba(232, 223, 210, 0.55) 0%,
+      rgba(232, 223, 210, 0.15) 60%
+    );
+  }
+}
+
+@layer components {
+  .section {
+    @apply relative py-16 lg:py-24 overflow-hidden;
+  }
+
+  .container {
+    @apply mx-auto px-4 lg:px-6 max-w-7xl;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-current text-[10px] uppercase tracking-widest font-medium opacity-80;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center rounded-none border border-current font-sans font-medium text-[13px] tracking-widest uppercase transition-all duration-200 active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-primary {
+    @apply btn bg-espresso text-white px-6 py-4 whitespace-nowrap;
+  }
+
+  .btn-outline {
+    @apply btn border-espresso text-espresso bg-transparent px-6 py-4 whitespace-nowrap;
+  }
+
+  .btn-sm {
+    @apply btn text-[11px] px-4 py-2.5;
+  }
+
+  .gold-accent {
+    color: var(--gold);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
