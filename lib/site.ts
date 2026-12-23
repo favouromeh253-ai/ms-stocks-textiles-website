@@ -12,7 +12,7 @@ export const site = {
   email: "favouromeh253@gmail.com",
 } as const;
 
-// Build a WhatsApp chat URL with a prefilled message.
+// Build a WhatsApp chat URL with a pre-filled message.
 export function whatsappLink(message: string): string {
   const encoded = encodeURIComponent(message);
   return `https://wa.me/${site.whatsappNumber}?text=${encoded}`;

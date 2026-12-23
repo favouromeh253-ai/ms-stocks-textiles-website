@@ -3,19 +3,23 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/generate-image-manifest.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/generate-image-manifest.mjs",
     "build": "next build",
+    "prestart": "node scripts/generate-image-manifest.mjs",
     "start": "next start",
     "lint": "next lint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "images": "node scripts/generate-image-manifest.mjs"
   },
   "dependencies": {
-    "next": "15.2.3",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
+    "lenis": "^1.1.20",
     "lucide-react": "^0.475.0",
     "motion": "^12.4.7",
-    "lenis": "^1.1.20"
+    "next": "15.5.31",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@types/node": "^22.13.4",

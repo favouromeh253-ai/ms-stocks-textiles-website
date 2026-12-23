@@ -2,7 +2,14 @@
 
 import { motion } from "motion/react";
 import { Mail, ArrowRight } from "lucide-react";
+import Image from "next/image";
 import { site, whatsappLink } from "@/lib/site";
+import { generalImages, resolveLocalImage } from "@/lib/image-config";
+import { availableImages } from "@/lib/image-manifest";
+import { HeroPlaceholder } from "@/app/components/PlaceholderImage";
+
+const heroDesktop = resolveLocalImage(generalImages.heroDesktop, availableImages);
+const heroMobile = resolveLocalImage(generalImages.heroMobile, availableImages);
 
 export default function Hero() {
   return (
@@ -62,33 +69,42 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      {/* Photography: hero image on right side (desktop) / full width overlay (mobile) */}
-      <div className="hidden lg:block absolute inset-0 z-0 flex items-center justify-center overflow-hidden bg-espresso">
-        <img
-          src={`https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1600&q=80`}
-          alt="Model wearing elegant African fashion outfit"
-          className="w-full h-full object-cover object-center opacity-80"
-          loading="eager"
-          decoding="async"
-          width={1600}
-          height={1000}
-        />
-        {/* Ivory tint overlay for text legibility */}
-        <div className="absolute inset-0 bg-ivory/35 mix-blend-multiply pointer-events-none" />
+      {/* Photography: hero image on right side (desktop) */}
+      <div className="hidden lg:block absolute inset-y-0 right-0 z-0 w-[52%] overflow-hidden bg-beige">
+        {heroDesktop ? (
+          <>
+            <Image
+              src={heroDesktop}
+              alt="MS Stocks & Textiles collection"
+              fill
+              priority
+              sizes="52vw"
+              className="object-cover object-center"
+            />
+            <div className="absolute inset-0 bg-ivory/10 mix-blend-multiply pointer-events-none" />
+          </>
+        ) : (
+          <HeroPlaceholder label="Hero photograph" />
+        )}
       </div>
 
-      {/* Mobile hero photography (full-bleed behind text on small screens) */}
-      <div className="lg:hidden relative h-[70vh] w-full overflow-hidden bg-espresso">
-        <img
-          src={`https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=900&q=75`}
-          alt="Stylish African fashion look"
-          className="absolute inset-0 w-full h-full object-cover object-center opacity-75"
-          loading="eager"
-          decoding="async"
-          width={900}
-          height={600}
-        />
-        <div className="absolute inset-0 bg-espresso/40 mix-blend-multiply pointer-events-none" />
+      {/* Mobile hero photography (full-bleed band below the copy) */}
+      <div className="lg:hidden relative h-[42vh] min-h-[220px] max-h-[360px] w-full overflow-hidden bg-beige">
+        {heroMobile ? (
+          <>
+            <Image
+              src={heroMobile}
+              alt="MS Stocks & Textiles collection"
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-center"
+            />
+            <div className="absolute inset-0 bg-espresso/10 pointer-events-none" />
+          </>
+        ) : (
+          <HeroPlaceholder label="Hero photograph" />
+        )}
       </div>
 
       {/* Scroll hint */}

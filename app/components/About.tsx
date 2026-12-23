@@ -2,6 +2,14 @@
 
 import { motion } from "motion/react";
 import Image from "next/image";
+import { generalImages, resolveLocalImage } from "@/lib/image-config";
+import { availableImages } from "@/lib/image-manifest";
+import PlaceholderImage from "@/app/components/PlaceholderImage";
+
+// The accent photograph is optional: the tile is only rendered once the file
+// exists, so a missing optional photo never leaves an empty box in the layout.
+const aboutPrimary = resolveLocalImage(generalImages.aboutPrimary, availableImages);
+const aboutAccent = resolveLocalImage(generalImages.aboutAccent, availableImages);
 
 export default function About() {
   return (
@@ -15,27 +23,38 @@ export default function About() {
           className="relative order-2 lg:order-1"
         >
           <div className="relative aspect-[4/5] overflow-hidden bg-beige">
-            <Image
-              src="https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=1000&q=70"
-              alt="Textile fabrics folded and arranged"
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
-              loading="lazy"
-              decoding="async"
-            />
+            {aboutPrimary ? (
+              <Image
+                src={aboutPrimary}
+                alt="MS Stocks & Textiles fabrics and products"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover object-center"
+                loading="lazy"
+                decoding="async"
+              />
+            ) : (
+              <PlaceholderImage
+                label="About us photograph"
+                variant="portrait"
+                fill
+              />
+            )}
           </div>
-          <div className="absolute -bottom-6 -right-4 hidden md:block w-2/3 aspect-[4/3] bg-espresso">
-            <Image
-              src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=700&q=60"
-              alt="Luxury shoe craftsmanship"
-              fill
-              sizes="(max-width: 1024px) 40vw, 30vw"
-              className="object-cover"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
+
+          {aboutAccent && (
+            <div className="absolute -bottom-6 -right-4 hidden md:block w-2/3 aspect-[4/3] bg-espresso overflow-hidden">
+              <Image
+                src={aboutAccent}
+                alt="Detail of MS Stocks & Textiles products"
+                fill
+                sizes="(max-width: 1024px) 40vw, 30vw"
+                className="object-cover object-center"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          )}
         </motion.div>
 
         {/* Copy */}

@@ -5,9 +5,18 @@ import { motion, AnimatePresence } from "motion/react";
 import { Search, X } from "lucide-react";
 import Image from "next/image";
 import { products, categoryLabels, type Category } from "@/lib/products";
-import { site, whatsappLink } from "@/lib/site";
+import { resolveLocalImage } from "@/lib/image-config";
+import { availableImages } from "@/lib/image-manifest";
+import { whatsappLink } from "@/lib/site";
+import PlaceholderImage, { type PlaceholderVariant } from "@/app/components/PlaceholderImage";
 
 type Filter = Category | "all";
+
+const placeholderVariants: Record<Category, PlaceholderVariant> = {
+  fabrics: "fabric",
+  shoes: "shoes",
+  bags: "bags",
+};
 
 const filters: { key: Filter; label: string }[] = [
   { key: "all", label: "All" },
@@ -109,16 +118,27 @@ export default function ProductGrid() {
                 className="group"
               >
                 <div className="relative overflow-hidden bg-beige aspect-[4/5] mb-4">
-                  <Image
-                    src={p.image}
-                    alt={p.alt}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <div className="absolute inset-0 bg-espresso/0 group-hover:bg-espresso/15 transition-colors duration-300" />
+                  {(() => {
+                    const resolved = resolveLocalImage(p.image, availableImages);
+                    return resolved ? (
+                      <Image
+                        src={resolved}
+                        alt={p.alt}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    ) : (
+                      <PlaceholderImage
+                        label={p.name}
+                        variant={placeholderVariants[p.category]}
+                        fill
+                      />
+                    );
+                  })()}
+                  <div className="absolute inset-0 bg-espresso/0 group-hover:bg-espresso/15 transition-colors duration-300 pointer-events-none" />
                   <span className="absolute top-3 left-3 badge bg-white/90 text-espresso border-white/0">
                     {categoryLabels[p.category]}
                   </span>

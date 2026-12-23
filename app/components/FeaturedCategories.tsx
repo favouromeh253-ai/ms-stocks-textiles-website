@@ -3,30 +3,30 @@
 import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
+import { generalImages, resolveLocalImage } from "@/lib/image-config";
+import { availableImages } from "@/lib/image-manifest";
+import PlaceholderImage from "@/app/components/PlaceholderImage";
 
 const categories = [
   {
     title: "Fabrics",
     href: "#fabrics",
     description: "Ankara, wax prints, brocade and more for designers and everyday style.",
-    image:
-      "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=900&q=70",
-    alt: "Folded ankara fabrics in vivid colours",
+    image: generalImages.categoryFabrics,
+    alt: "Folded Ankara fabrics in vivid colours",
   },
   {
     title: "Shoes",
     href: "#shoes",
     description: "Leather loafers, boots and sneakers finished with care.",
-    image:
-      "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=900&q=70",
-    alt: "Tan leather oxford shoes",
+    image: generalImages.categoryShoes,
+    alt: "Leather shoes arranged for display",
   },
   {
     title: "Bags",
     href: "#bags",
     description: "Totes, clutches and crossbodies for every occasion.",
-    image:
-      "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=70",
+    image: generalImages.categoryBags,
     alt: "Elegant leather handbag",
   },
 ];
@@ -61,13 +61,24 @@ export default function FeaturedCategories() {
               className="group relative block overflow-hidden bg-beige aspect-[4/5]"
               aria-label={`Explore ${c.title}`}
             >
-              <Image
-                src={c.image}
-                alt={c.alt}
-                fill
-                sizes="(max-width: 768px) 100vw, 33vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
-              />
+              {(() => {
+                const resolved = resolveLocalImage(c.image, availableImages);
+                return resolved ? (
+                  <Image
+                    src={resolved}
+                    alt={c.alt}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                  />
+                ) : (
+                  <PlaceholderImage
+                    label={`${c.title} category`}
+                    variant="portrait"
+                    fill
+                  />
+                );
+              })()}
               <div className="absolute inset-0 bg-gradient-to-t from-espresso/75 via-espresso/10 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-5 lg:p-6 text-white">
                 <h3 className="font-serif text-2xl mb-1">{c.title}</h3>
